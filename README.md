@@ -1,78 +1,78 @@
 # PINANCE (UIT Pinance)
 
-Demo web cho đồ án Quản lý thông tin của tôi.
+私の情報管理プロジェクトのデモWebアプリケーション。
 
-## Mục lục
+## 目次
 
-* [Tính năng](#tính-năng)
-* [Công nghệ](#công-nghệ)
-* [Yêu cầu](#yêu-cầu)
-* [Cài đặt](#cài-đặt)
-* [Cấu hình](#cấu-hình)
-* [Thiết lập cơ sở dữ liệu](#thiết-lập-cơ-sở-dữ-liệu)
-* [Chạy ứng dụng](#chạy-ứng-dụng)
-* [Cấu trúc dự án](#cấu-trúc-dự-án)
-* [Hướng dẫn sử dụng](#hướng-dẫn-sử-dụng)
-* [Báo cáo](#báo-cáo)
-* [Hướng dẫn vào trang admin](#Hướng-dẫn-vào-trang-admin)
+* [機能](#機能)
+* [技術](#技術)
+* [要件](#要件)
+* [インストール](#インストール)
+* [設定](#設定)
+* [データベースセットアップ](#データベースセットアップ)
+* [アプリケーションの実行](#アプリケーションの実行)
+* [プロジェクト構造](#プロジェクト構造)
+* [使用ガイド](#使用ガイド)
+* [レポート](#レポート)
+* [管理者アクセスガイド](#管理者アクセスガイド)
 
-## Tính năng
+## 機能
 
-* **Xác thực người dùng**: Đăng ký, đăng nhập, đăng xuất và chỉnh sửa hồ sơ.
-* **Quản lý tài khoản**: Tạo nhiều loại tài khoản, nạp và rút tiền.
-* **Tổng quan thị trường**: Dữ liệu giá và khối lượng theo thời gian thực, biểu đồ lịch sử.
-* **Danh sách theo dõi & Danh mục đầu tư**: Theo dõi cổ phiếu, xem giá trung bình, số lượng và ngày mua.
-* **Đặt lệnh**: Hỗ trợ lệnh giới hạn, lệnh thị trường và trailing stop với tùy chọn đòn bẩy.
-* **Sổ lệnh**: Hiển thị các lệnh mua/bán hàng đầu.
-* **Lịch sử giao dịch**: Ghi nhận đầy đủ các giao dịch đã khớp.
-* **Lệnh chờ**: Xem và hủy các lệnh chưa khớp.
-* **Phân bổ tài sản**: Biểu đồ hình tròn và đường thể hiện phân bổ tiền mặt và cổ phiếu theo thời gian.
-* **Báo cáo tùy chỉnh**: Xuất báo cáo CSV/PDF về giao dịch cổ phiếu, danh mục hiện tại, luồng tiền và lịch sử số dư.
-* **Trung tâm trợ giúp**: Mục hỏi đáp và hướng dẫn sử dụng.
+* **ユーザー認証**: 登録、ログイン、ログアウト、プロフィール編集。
+* **アカウント管理**: 複数のアカウントタイプの作成、入金・出金。
+* **市場概要**: リアルタイムの価格・出来高データ、履歴チャート。
+* **ウォッチリスト＆ポートフォリオ**: 株式の追跡、平均価格、数量、購入日の表示。
+* **注文エントリ**: 指値注文、成行注文、トレイリングストップ、レバレッジオプション対応。
+* **オーダーブック**: 上位の買い・売り注文を表示。
+* **取引履歴**: 約定した取引の完全な記録。
+* **待機注文**: 未約定注文の表示とキャンセル。
+* **資産配分**: 時系列での現金・株式配分を示す円グラフと線グラフ。
+* **カスタムレポート**: 株式取引、現在のポートフォリオ、キャッシュフロー、残高履歴のCSV/PDFレポート出力。
+* **ヘルプセンター**: FAQ・使用ガイド。
 
-## Công nghệ
+## 技術
 
-* **Backend**: Python, Flask
-* **Cơ sở dữ liệu**: PostgreSQL (thông qua `psycopg2`)
-* **Templating**: Jinja2 (Flask templates)
-* **Frontend**: HTML, CSS, JavaScript, Chart.js
-* **Phân tích dữ liệu**: pandas
+* **バックエンド**: Python, Flask
+* **データベース**: PostgreSQL (`psycopg2`経由)
+* **テンプレート**: Jinja2 (Flaskテンプレート)
+* **フロントエンド**: HTML, CSS, JavaScript, Chart.js
+* **データ分析**: pandas
 
-## Yêu cầu
+## 要件
 
-* Python 3.7 trở lên
-* PostgreSQL 12 trở lên
-* pip hoặc Poetry
+* Python 3.7以上
+* PostgreSQL 12以上
+* pipまたはPoetry
 
-## Cài đặt
+## インストール
 
-1. **Clone repo**:
+1. **リポジトリのクローン**:
 
    ```bash
    git clone https://github.com/your-username/pinance.git
    cd pinance
    ```
-2. **Tạo môi trường ảo**:
+2. **仮想環境の作成**:
 
    ```bash
    python3 -m venv venv
    source venv/bin/activate
    ```
-3. **Cài đặt phụ thuộc**:
+3. **依存関係のインストール**:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-> **Lưu ý**: Nếu không có `requirements.txt`, bạn có thể cài thủ công:
+> **注意**: `requirements.txt`がない場合は、手動でインストールできます:
 >
 > ```bash
 > pip install Flask psycopg2-binary pandas
 > ```
 
-## Cấu hình
+## 設定
 
-Sao chép file `.env.example` thành `.env` và điền thông tin biến môi trường:
+`.env.example`を`.env`にコピーして環境変数を設定してください:
 
 ```
 SECRET_KEY=your_secret_key_here
@@ -83,29 +83,29 @@ DB_USER=username
 DB_PASSWORD=password
 ```
 
-Hoặc bạn có thể cấu hình trực tiếp trong hàm `get_conn()` của `db.py`.
+または、`db.py`の`get_conn()`関数で直接設定することも可能です。
 
-## Thiết lập cơ sở dữ liệu
+## データベースセットアップ
 
-1. **Tạo database**:
+1. **データベースの作成**:
 
    ```sql
    CREATE DATABASE pinance_db;
    ```
-2. **Chạy file schema**:
+2. **スキーマファイルの実行**:
 
    ```bash
    psql -U username -d pinance_db -f db/schema.sql
    ```
-3. **(Tùy chọn) Nạp dữ liệu mẫu**:
+3. **（オプション）サンプルデータの読み込み**:
 
    ```bash
    psql -U username -d pinance_db -f db/sample_data.sql
    ```
 
-> Nếu bạn có file migration hoặc seed (ví dụ `update 12-5 (loi nhuan).sql`), hãy chạy sau khi áp schema.
+> マイグレーションやシードファイル（例：`update 12-5 (loi nhuan).sql`）がある場合は、スキーマ適用後に実行してください。
 
-## Chạy ứng dụng
+## アプリケーションの実行
 
 ```bash
 export FLASK_APP=main.py
@@ -113,15 +113,15 @@ export FLASK_ENV=development
 flask run
 ```
 
-Ứng dụng mặc định chạy tại `http://127.0.0.1:5000/`.
+アプリケーションはデフォルトで`http://127.0.0.1:5000/`で実行されます。
 
-## Cấu trúc dự án
+## プロジェクト構造
 
 ```
 pinance/
-├── app.py                 # Ứng dụng Flask chính
-├── db.py                  # Trợ giúp kết nối cơ sở dữ liệu
-├── templates/             # Các template Jinja2
+├── app.py                 # メインFlaskアプリケーション
+├── db.py                  # データベース接続ヘルパー
+├── templates/             # Jinja2テンプレート
 │   ├── index.html
 │   ├── login.html
 │   ├── register.html
@@ -138,37 +138,38 @@ pinance/
 │   ├── asset_distribution.html
 │   ├── reports.html
 │   └── help.html
-├── static/                # Tài nguyên tĩnh (CSS, JS, hình ảnh)
+├── static/                # 静的リソース（CSS、JS、画像）
 │   ├── css/style.css
 │   └── js/script.js
-├── requirements.txt       # Thư viện Python
-└── README.md              # Tệp README (bản này)
+├── requirements.txt       # Pythonライブラリ
+└── README.md              # READMEファイル（このファイル）
 ```
 
-## Hướng dẫn sử dụng
+## 使用ガイド
 
-1. **Trang chủ** (`/`): Duyệt cổ phiếu công khai, đăng ký hoặc đăng nhập.
-2. **Dashboard** (`/dashboard`): Xem tóm tắt tài khoản và số liệu giao dịch.
-3. **Watchlist** (`/watchlist`): Xem danh sách cổ phiếu đang theo dõi.
-4. **Markets** (`/markets`): Xem giá và khối lượng mới nhất.
-5. **Chi tiết cổ phiếu** (`/stocks/<id>`): Biểu đồ giá, sổ lệnh, thông tin công ty.
-6. **Đặt lệnh** (`/stocks/<id>/order`): Đặt lệnh mua/bán mới.
-7. **Lệnh chờ** (`/pending_orders`): Quản lý các lệnh chưa khớp.
-8. **Lịch sử giao dịch** (`/transactions`): Xem lại các giao dịch đã thực hiện.
-9. **Nạp/Rút tiền** (`/deposit`, `/withdraw`): Quản lý số dư tiền mặt.
-10. **Phân bổ tài sản** (`/asset_distribution`): Xem biểu đồ phân bổ danh mục.
-11. **Báo cáo** (`/reports`): Tạo và xuất báo cáo tùy chỉnh.
-12. **Trợ giúp** (`/help`): Hỏi đáp và hướng dẫn sử dụng.
+1. **ホームページ** (`/`): 公開株式の閲覧、登録・ログイン。
+2. **ダッシュボード** (`/dashboard`): アカウント概要と取引メトリクスの表示。
+3. **ウォッチリスト** (`/watchlist`): 追跡中の株式リストの表示。
+4. **マーケット** (`/markets`): 最新の価格と出来高の表示。
+5. **株式詳細** (`/stocks/<id>`): 価格チャート、オーダーブック、企業情報。
+6. **注文** (`/stocks/<id>/order`): 新しい買い・売り注文の発注。
+7. **待機注文** (`/pending_orders`): 未約定注文の管理。
+8. **取引履歴** (`/transactions`): 約定した取引の確認。
+9. **入金・出金** (`/deposit`, `/withdraw`): 現金残高の管理。
+10. **資産配分** (`/asset_distribution`): ポートフォリオ配分チャートの表示。
+11. **レポート** (`/reports`): カスタムレポートの作成・出力。
+12. **ヘルプ** (`/help`): FAQと使用ガイド。
 
-## Báo cáo
+## レポート
 
-* Xuất báo cáo **CSV** hoặc **PDF** trực tiếp từ giao diện.
-* Các loại báo cáo hỗ trợ:
+* インターフェースから直接**CSV**または**PDF**レポートを出力。
+* サポートされるレポートタイプ:
 
-  * Giao dịch cổ phiếu theo ngày
-  * Danh mục hiện tại theo tài khoản
-  * Lịch sử dòng tiền vào/ra
-  * Lịch sử số dư theo thời gian
-## Hướng dẫn vào trang admin
-* Hãy vào trang admin bằng tài khoản có id là 1001.
-* Hoặc tại app/admin.py dòng 25 hãy chỉnh thành id bạn muốn
+  * 日次株式取引
+  * アカウント別現在のポートフォリオ
+  * キャッシュフロー履歴（入出金）
+  * 時系列残高履歴
+
+## 管理者アクセスガイド
+* ID 1001のアカウントで管理者ページにアクセスしてください。
+* または、app/admin.pyの25行目を希望するIDに変更してください。
